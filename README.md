@@ -1,6 +1,6 @@
 # 创意顾问工作框架 · 天池脚下文旅小镇
 
-线上地址：https://joanna2joanna.github.io/tianchi-town/
+线上地址：https://joanna2joanna.github.io/tianyi/
 
 内部工作稿，用于整理服务框架与延伸学习。独立站点，不与案例库、作品集合并。
 
