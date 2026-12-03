@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>迪士尼幻想工程 · 创意落地实操档案</title>
+<style>
+  :root{
+    --paper:#f6f3ec;
+    --paper-2:#fffdf8;
+    --ink:#1d1c1a;
+    --ink-2:#4a4741;
+    --ink-3:#7c776e;
+    --line:#dcd5c7;
+    --line-soft:#e8e2d5;
+    --pine:#2c4f45;
+    --pine-soft:#e4ece8;
+    --clay:#a8492b;
+    --clay-soft:#f3e5df;
+    --steel:#2f4a63;
+    --steel-soft:#e2e9f0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    background:var(--paper);color:var(--ink);
+    font-family:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+    font-size:16.5px;line-height:1.95;letter-spacing:.01em;
+  }
+  header{max-width:1180px;margin:0 auto;padding:72px 48px 40px;border-bottom:2px solid var(--ink)}
+  .backlink{display:inline-block;margin-bottom:26px;font-family:"PingFang SC",sans-serif;font-size:12.5px;color:var(--ink-3);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px;transition:.18s}
+  .backlink:hover{color:var(--clay);border-bottom-color:var(--clay)}
+  .kicker{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;letter-spacing:.28em;color:var(--steel);margin-bottom:22px}
+  h1{font-size:44px;line-height:1.25;font-weight:700;max-width:800px}
+  .lede{margin-top:20px;max-width:680px;font-size:17px;line-height:1.9;color:var(--ink-2)}
+  .meta{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 28px;font-family:"PingFang SC",sans-serif;font-size:12.5px;color:var(--ink-3)}
+  .meta b{color:var(--ink-2);font-weight:500}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 48px 120px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:64px;align-items:start}
+  nav.toc{position:sticky;top:0;padding:48px 0 40px;font-family:"PingFang SC",sans-serif;font-size:13px;line-height:1.7}
+  nav.toc .toc-title{font-size:11px;letter-spacing:.22em;color:var(--ink-3);margin-bottom:14px}
+  nav.toc a{display:block;color:var(--ink-2);text-decoration:none;padding:6px 0 6px 14px;border-left:2px solid transparent;transition:.18s}
+  nav.toc a:hover{color:var(--clay)}
+  nav.toc a.active{color:var(--steel);border-left-color:var(--steel);font-weight:600}
+
+  main{padding-top:48px;min-width:0}
+  section{margin-bottom:76px;scroll-margin-top:24px}
+  .sec-head{display:flex;align-items:baseline;gap:18px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:30px}
+  .sec-num{font-family:"SF Mono",Menlo,monospace;font-size:13px;color:var(--steel);letter-spacing:.12em;padding-top:4px;flex:none}
+  h2{font-size:27px;line-height:1.35;font-weight:700}
+  h3{font-size:19px;font-weight:700;line-height:1.5;margin:34px 0 12px}
+  h3:first-of-type{margin-top:8px}
+  p{margin-bottom:15px;color:var(--ink-2)}
+  p strong{color:var(--ink);font-weight:700}
+
+  ul.plain{list-style:none;margin:8px 0 18px}
+  ul.plain li{position:relative;padding-left:20px;margin-bottom:9px;color:var(--ink-2)}
+  ul.plain li::before{content:"";position:absolute;left:2px;top:.82em;width:5px;height:5px;background:var(--steel);border-radius:50%}
+  ul.plain li b{color:var(--ink)}
+
+  /* phase ladder */
+  .phase{display:grid;grid-template-columns:64px 1fr;gap:0 20px;border-top:1px solid var(--line-soft);padding:20px 0}
+  .phase:last-of-type{border-bottom:1px solid var(--line-soft)}
+  .phase .idx{font-family:"SF Mono",Menlo,monospace;font-size:11px;color:var(--steel);letter-spacing:.14em;padding-top:5px}
+  .phase h4{font-size:17px;font-weight:700;margin-bottom:5px}
+  .phase .q{font-family:"PingFang SC",sans-serif;font-size:12px;color:var(--clay);letter-spacing:.04em;margin-bottom:6px}
+  .phase p{font-size:15px;line-height:1.85;margin-bottom:0;color:var(--ink-2)}
+  .phase .out{margin-top:8px;font-family:"PingFang SC",sans-serif;font-size:13px;color:var(--ink-3)}
+  .phase .out b{color:var(--ink-2);font-weight:600}
+
+  /* doc ladder */
+  .doclist{counter-reset:d;margin:8px 0 20px}
+  .doclist .doc{counter-increment:d;position:relative;padding:14px 0 14px 46px;border-bottom:1px solid var(--line-soft)}
+  .doclist .doc:last-child{border-bottom:none}
+  .doclist .doc::before{content:counter(d);position:absolute;left:0;top:15px;width:26px;height:26px;border:1px solid var(--line);font-family:"SF Mono",monospace;font-size:11px;color:var(--clay);display:flex;align-items:center;justify-content:center}
+  .doclist .doc b{display:block;margin-bottom:3px;font-size:16px}
+  .doclist .doc span{font-size:14.5px;color:var(--ink-2);line-height:1.8}
+  .doclist .doc em{font-style:normal;font-family:"PingFang SC",sans-serif;font-size:11.5px;color:var(--ink-3);margin-left:8px;letter-spacing:.02em}
+
+  /* tables */
+  .tbl-wrap{overflow-x:auto;margin:10px 0 22px}
+  table{width:100%;border-collapse:collapse;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.75}
+  th{text-align:left;font-weight:600;color:var(--ink);padding:11px 14px;border-bottom:2px solid var(--ink);white-space:nowrap}
+  td{padding:12px 14px;border-bottom:1px solid var(--line-soft);color:var(--ink-2);vertical-align:top}
+  tr:last-child td{border-bottom:1px solid var(--line)}
+  td b{color:var(--ink)}
+
+  /* records */
+  .rec{border:1px solid var(--line);background:var(--paper-2);padding:24px 26px;margin-bottom:16px}
+  .rec .who{font-family:"PingFang SC",sans-serif;font-size:11px;letter-spacing:.14em;color:var(--steel);margin-bottom:8px;display:block}
+  .rec h4{font-size:18px;font-weight:700;margin-bottom:10px;line-height:1.45}
+  .rec p{font-size:15px;line-height:1.85;margin-bottom:10px}
+  .rec .fig{display:flex;flex-wrap:wrap;gap:8px 26px;margin:12px 0;padding:12px 0;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+  .rec .fig div{font-family:"PingFang SC",sans-serif;font-size:13px;color:var(--ink-2)}
+  .rec .fig b{display:block;font-family:"DM Mono","SF Mono",Menlo,monospace;font-size:17px;color:var(--clay);font-weight:500;line-height:1.4}
+  .rec .take{font-family:"PingFang SC",sans-serif;font-size:13.5px;line-height:1.75;color:var(--ink-2);padding-top:4px}
+  .rec .take b{color:var(--steel);font-weight:600;margin-right:4px}
+
+  .note{border-left:3px solid var(--steel);background:var(--steel-soft);padding:20px 24px;margin:22px 0;font-size:15px;line-height:1.85}
+  .note.warn{border-left-color:var(--clay);background:var(--clay-soft)}
+  .note .label{font-family:"PingFang SC",sans-serif;font-size:11px;letter-spacing:.16em;color:var(--steel);display:block;margin-bottom:6px}
+  .note.warn .label{color:var(--clay)}
+  .note p{margin-bottom:0}
+
+  /* links */
+  .links{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px;margin:10px 0 20px}
+  .links a{display:block;padding:11px 0;border-bottom:1px solid var(--line-soft);color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.6;transition:.18s}
+  .links a:hover{color:var(--clay);border-bottom-color:var(--clay)}
+  .links a span{display:block;font-family:"PingFang SC",sans-serif;font-size:11.5px;color:var(--ink-3);margin-top:3px}
+
+  .books{list-style:none;margin:8px 0 20px}
+  .books li{padding:12px 0;border-bottom:1px solid var(--line-soft);font-size:15px;color:var(--ink-2)}
+  .books li b{color:var(--ink)}
+  .books li span{font-family:"PingFang SC",sans-serif;font-size:12px;color:var(--ink-3);margin-left:8px}
+
+  footer{max-width:1180px;margin:0 auto;padding:32px 48px 80px;border-top:1px solid var(--line);font-family:"PingFang SC",sans-serif;font-size:12px;color:var(--ink-3);line-height:2}
+
+  @media (max-width:900px){
+    header{padding:48px 24px 32px}
+    h1{font-size:32px}
+    .wrap{grid-template-columns:1fr;padding:0 24px 80px;gap:0}
+    nav.toc{position:static;padding:28px 0 0;border-bottom:1px solid var(--line);margin-bottom:8px}
+    nav.toc a{display:inline-block;padding:5px 12px 5px 0;border-left:none}
+    nav.toc a.active{border-left:none;color:var(--clay)}
+    main{padding-top:32px}
+    .links{grid-template-columns:1fr}
+    h2{font-size:22px}
+    .phase{grid-template-columns:44px 1fr;gap:0 12px}
+    footer{padding:24px 24px 60px}
+  }
+  @media print{
+    body{background:#fff}
+    nav.toc{display:none}
+    .wrap{display:block;padding:0}
+    section{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="backlink" href="index.html">← 返回 创意顾问工作框架</a>
+  <div class="kicker">Practice File</div>
+  <h1>迪士尼幻想工程<br>创意落地实操档案</h1>
+  <p class="lede">不是案例研究，是把幻想工程「从想法到开业」这一段的工作方法、文件体系、岗位分工和可查的一手记录，整理成一份能直接对照使用的档案。</p>
+  <div class="meta">
+    <span><b>整理日期</b> 2026 年 12 月 3 日</span>
+    <span><b>用途</b> 对照设计工作流与文件体系</span>
+    <span><b>来源</b> 官方页、一手访谈、施工方实录、行业出版物</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc">
+    <div class="toc-title">目录</div>
+    <a href="#s0">0 先看清一件事</a>
+    <a href="#s1">1 七个阶段</a>
+    <a href="#s2">2 文件阶梯</a>
+    <a href="#s3">3 岗位地图</a>
+    <a href="#s4">4 三条实操记录</a>
+    <a href="#s5">5 一手记录清单</a>
+    <a href="#s6">6 可以直接借的六条</a>
+    <a href="#s7">7 查不到的空白</a>
+  </nav>
+
+  <main>
+
+    <!-- 0 -->
+    <section id="s0">
+      <div class="sec-head"><span class="sec-num">00</span><h2>先看清一件事</h2></div>
+      <p>幻想工程的公开资料很多，但大部分在讲「创意多厉害」。真正能用的那部分，讲的是一件很枯燥的事：<strong>同一个意图，怎么在五年里穿过几百个人、几万张图纸、几十家供应商，最后还没变形。</strong></p>
+      <p>这套体系的核心不是灵感，是<strong>文件与卡点</strong>。每一个阶段结束要交一批东西，交不出来就不能进下一阶段；每一个关键节点要有人签字，签了才算数。创意在这个结构里被反复转译：从几句话，到几页纸，到一本手册，到一套图纸，到一件实物。</p>
+      <div class="note">
+        <span class="label">一句话</span>
+        <p>幻想工程真正的发明，是把「讲故事」这件事拆成了可以被审核、被采购、被施工的工序。你要补的正是这个拆解方法。</p>
+      </div>
+    </section>
+
+    <!-- 1 -->
+    <section id="s1">
+      <div class="sec-head"><span class="sec-num">01</span><h2>七个阶段</h2></div>
+      <p>官方口径是七段，项目从最初的想法到开门大约五年。前总裁 Bob Weis 在公开访谈里讲过完整序列；巴黎幻想工程的开发负责人也讲过设计卡点在 30%、60%、90%，施工在 60% 之后插入。另有一条不成文的第八段：<strong>Test and Adjust</strong>，在开业前独立存在。</p>
+
+      <div class="phase"><div class="idx">01</div><div><h4>Blue Sky</h4><div class="q">「它可能是什么？」</div><p>不设约束地发散。这个阶段允许想错，但不允许想小。产出是概念草图、氛围图、故事雏形、一堆互相冲突的想法。</p><div class="out"><b>产出</b> 概念图、故事种子、方向选项</div></div></div>
+
+      <div class="phase"><div class="idx">02</div><div><h4>Concept</h4><div class="q">「它到底是什么？」</div><p>把发散收成一个能说清楚的产品。开始组建跨专业团队，明确体验的类型、时长、容量、情绪曲线。</p><div class="out"><b>产出</b> 概念说明、故事处理稿、初步空间关系</div></div></div>
+
+      <div class="phase"><div class="idx">03</div><div><h4>Feasibility</h4><div class="q">「做得到吗？值不值？」</div><p>技术、经济、主题、品牌、战略五个维度同时验。这一段可以拖到一年，是七个阶段里最容易被外部低估的。</p><div class="out"><b>产出</b> 可行性结论、投资与工期初判、风险清单</div></div></div>
+
+      <div class="phase"><div class="idx">04</div><div><h4>Design</h4><div class="q">「长什么样？怎么用？」</div><p>反复迭代。做模型、做样板、做预演。设计评审卡在 30%、60%、90% 三个点，每个点都要过。</p><div class="out"><b>产出</b> 设计意图文件、场景设计包、材料与工艺设定</div></div></div>
+
+      <div class="phase"><div class="idx">05</div><div><h4>Production</h4><div class="q">「怎么做出来？」</div><p>全球下单制作。BIM 与物流在这一段接管，设计团队转为监造与答疑。</p><div class="out"><b>产出</b> 加工图、制作验收标准、物流与安装计划</div></div></div>
+
+      <div class="phase"><div class="idx">06</div><div><h4>Installation</h4><div class="q">「装得上吗？」</div><p>现场安装、系统集成、编程。这一段冲突最密集，因为图纸与现场的误差全部在这里暴露。</p><div class="out"><b>产出</b> 安装记录、系统联调报告、问题闭环清单</div></div></div>
+
+      <div class="phase"><div class="idx">07</div><div><h4>Opening</h4><div class="q">「开得成吗？」</div><p>开业团队进场，按运营视角重新走一遍所有动线。很多设计问题在这一段才第一次被真正看见。</p><div class="out"><b>产出</b> 开业检查表、运营移交文件</div></div></div>
+
+      <div class="phase"><div class="idx">+</div><div><h4>Test and Adjust</h4><div class="q">「第一次给真人用，哪里不对？」</div><p>不写在七段里，但真实存在，而且有独立团队。星战银河边缘的「抵抗组织崛起」开业前，迪士尼乐园有一支 120 人的试调团队，逐场景跑、逐行代码调，50 台计算机同时联调，还与佛州的另一座园区同步比对。</p><div class="out"><b>产出</b> 逐场景调校记录、演出节奏修订、应急预案</div></div></div>
+
+      <p style="margin-top:20px">另有一个常被提到的机制：每个阶段之间有 <strong>gate review</strong>，按交付物清单逐项过。前幻想工程工程师 Tom McCann 在公开分享里把它描述为「不交齐不许进下一段」。这条制度看起来笨，但它是创意不被稀释的唯一保证。</p>
+    </section>
+
+    <!-- 2 -->
+    <section id="s2">
+      <div class="sec-head"><span class="sec-num">02</span><h2>文件阶梯</h2></div>
+      <p>同一个故事，在幻想工程里会用六种长度、六种用途被写六遍。每一层解决不同的问题，跳过任何一层，后面都会还债。</p>
+
+      <div class="doclist">
+        <div class="doc"><b>High Concept</b><span>几句话。给决策层看，判断要不要做。</span><em>几句话</em></div>
+        <div class="doc"><b>Conceptual Overview</b><span>几段话。给跨专业团队看，让所有人对「这是什么」有一致理解。</span><em>几段</em></div>
+        <div class="doc"><b>Story Treatment</b><span>几页纸。把体验拆成情节节点，标明游客在每一段应该知道什么、感受到什么。</span><em>几页</em></div>
+        <div class="doc"><b>Show Script</b><span>完整脚本。台词、旁白、动作、音效、灯光提示都写进去，是制作与排练的依据。</span><em>完整</em></div>
+        <div class="doc"><b>Show Guide / Show Information Guide</b><span>设计意图文件。给未来的设计师与员工看，回答「为什么是这样」。公开文献里能查到它的六个部分：概览、背景故事、故事、设计、员工角色、参考来源。</span><em>手册</em></div>
+        <div class="doc"><b>Design Intent & Show Quality Standards</b><span>前者是施工与运营期的判据，后者是开业后的长期守门人。幻想工程设有专门的 Show Quality Standards 团队，负责维护命名手册、校对面向游客的标识、并在改动时行使审核权。</span><em>标准</em></div>
+      </div>
+
+      <div class="note">
+        <span class="label">最值得抄的一件</span>
+        <p>Show Guide 的六节结构。它把「为什么」写成了文件，而且明确写了「员工角色」一节——也就是说，服务动作在文件层面就被当成演出的一部分。这一条国内项目几乎没人做。</p>
+      </div>
+
+      <p>还有一份文件很少被提及，但很关键：<strong>Show Information Guide</strong>，缩写 SIG。它是从研究、提纲、处理稿、脚本一路演化出来的最终产物，同时也是演职人员培训材料的来源。也就是说，同一份文件同时服务于「设计不跑偏」和「员工演得对」两个目的。</p>
+    </section>
+
+    <!-- 3 -->
+    <section id="s3">
+      <div class="sec-head"><span class="sec-num">03</span><h2>岗位地图</h2></div>
+      <p>幻想工程的岗位划分比国内通常的「主创 + 设计院」细得多。分工的密度，就是创意的保真度。</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>岗位</th><th>管什么</th><th>不管什么</th></tr></thead>
+          <tbody>
+            <tr><td><b>Show Writer</b><br><span style="font-size:12px;color:var(--ink-3)">演出编剧</span></td><td>故事、脚本、命名系统、牌匾与标识文案、翻译把关</td><td>调度、预算、施工</td></tr>
+            <tr><td><b>Story Lead</b><br><span style="font-size:12px;color:var(--ink-3)">故事负责人</span></td><td>故事完整性，跨阶段守住叙事不被改散</td><td>具体的空间与制作</td></tr>
+            <tr><td><b>Show Producer</b><br><span style="font-size:12px;color:var(--ink-3)">演出制作人</span></td><td>把创意与预算、工期、制作对接，是创意方的项目经理</td><td>创意判断本身</td></tr>
+            <tr><td><b>Creative Director</b><br><span style="font-size:12px;color:var(--ink-3)">创意总监</span></td><td>整体创意方向，跨专业的一致性</td><td>日常执行</td></tr>
+            <tr><td><b>Art Director</b><br><span style="font-size:12px;color:var(--ink-3)">艺术总监</span></td><td>色彩、图形、灯光、室内、道具、动画、音视频、特效、园艺的日常创意指导</td><td>结构与机电</td></tr>
+            <tr><td><b>Production Designer</b><br><span style="font-size:12px;color:var(--ink-3)">制作设计</span></td><td>把创意总监的意图落成可制作的方案，管视线遮挡、非演出设备的隐藏、现场解决方案</td><td>预算审批</td></tr>
+            <tr><td><b>Show Set Designer</b><br><span style="font-size:12px;color:var(--ink-3)">场景设计</span></td><td>布景、道具、特效、演出设备的图纸与包，含平面、剖面、立面</td><td>建筑主体</td></tr>
+            <tr><td><b>Project Coordinator</b><br><span style="font-size:12px;color:var(--ink-3)">项目协调</span></td><td>交付物矩阵、范围清单、项目策略</td><td>创意内容</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>这套分工里最值得注意的是两对关系。第一对是 <strong>Show Writer 与 Show Producer</strong>：一个管内容，一个管内容能不能被做出来，两人平级。第二对是 <strong>Creative Director 与 Art Director</strong>：一个管方向，一个管每一天的具体判断。国内项目常见的做法是把这两对合成一个人，结果是创意判断和落地判断互相妥协。</p>
+    </section>
+
+    <!-- 4 -->
+    <section id="s4">
+      <div class="sec-head"><span class="sec-num">04</span><h2>三条实操记录</h2></div>
+      <p>下面三条都有公开的一手来源，不是转述。它们分别对应「图纸怎么传」「模型怎么验」「细节怎么守」。</p>
+
+      <div class="rec">
+        <span class="who">记录一 · 上海迪士尼 · 施工方实录</span>
+        <h4>从三万多张合同图到十万张施工图</h4>
+        <p>美方幻想工程师进场时带的是 <strong>3.6 万张初始图纸加 1:100 模型</strong>，施工过程中按现场情况不断改模型、改图。关键是：这批图是招标图与合同图，<strong>不能直接指导施工</strong>，必须经建筑、室内、结构、给排水、电气、暖通各专业审签后才能下工地。</p>
+        <p>中建八局承建的主入口与花园片区，合同图 3.6 万张，其中变更就有 2.1 万张。深化设计团队约 400 人，含总包、分包与厂家，最终完成约 4 万张深化图，该片区总图纸量超过 10 万张。宝藏湾片区，业主提供约 5000 张招标图，联合多家设计院，最终施工图加深化图超过 5 万张。项目经理的原话是：中方的任务就是「把幻想工程师的灵感变成可实际施工的图纸，再把图纸变成真实的建筑」。</p>
+        <div class="fig">
+          <div><b>3.6 万</b>初始/合同图</div>
+          <div><b>2.1 万</b>其中变更</div>
+          <div><b>400 人</b>深化团队</div>
+          <div><b>10 万+</b>片区总图量</div>
+        </div>
+        <div class="take"><b>看什么</b>「合同图不能直接施工」这句话。它意味着创意方给的图，天生就不是施工图，中间必须有一道专业转译。这道转译由谁做、谁签字，决定了效果能不能保住。</div>
+      </div>
+
+      <div class="rec">
+        <span class="who">记录二 · 星战银河边缘 · 主题 finishes 负责人访谈</span>
+        <h4>模型不是看效果，是用来驱动加工的</h4>
+        <p>幻想工程的主题饰面团队负责人 Zsolt Hormay 讲过一条完整的模型链：先做 <strong>1:100</strong> 的整体模型，再做 <strong>1:50</strong>，再做 <strong>1:25</strong>。到 1:25 这一级，模型会被扫描成数字网格，用来驱动 CNC 弯折下部钢结构，然后才是 1:1 的水泥与仿石安装。</p>
+        <p>另一条并行的技术线是 BIM 与 VR：施工前先建完整的数字三维模型，设计师可以「走进去」看视线与透视关系。Popular Mechanics 的报道里提到，Themed Finishes 团队从四分之一英寸比一英尺的比例开始做高精度模型，用模型解决布局、色彩与细节，再进入实体建造。</p>
+        <div class="fig">
+          <div><b>1:100</b>整体模型</div>
+          <div><b>1:50</b>分区模型</div>
+          <div><b>1:25</b>扫描驱动 CNC</div>
+          <div><b>1:1</b>实体安装</div>
+        </div>
+        <div class="take"><b>看什么</b>模型在这套体系里不是汇报道具，是<b>加工依据</b>。比例一级级放大，每一级解决不同的问题，到 1:25 才转成数字。你的样板制度可以照这个分级。</div>
+      </div>
+
+      <div class="rec">
+        <span class="who">记录三 · 上海迪士尼宝藏湾 · 造梦师访谈</span>
+        <h4>一块礁石上要粘羽毛、填海沙、做鸟粪</h4>
+        <p>宝藏湾的「灯塔」礁石场景，施工时的做法是：粘羽毛、栽草、在墙缝里填海沙与浮尘、放贝壳海星，甚至做鸟粪。颜色按海水含盐度调，前后改了三次才还原出自然的礁石状态。设计总监的说法是，细到头发丝的裂痕、黄豆大的石头都要体现，而且要符合自然生成的样子。</p>
+        <p>工艺上，为 22 栋建筑定制了 145 套外立面，采用「主题雕刻抹灰」，经基层清理、钢丝网片、抹灰、雕刻、上色、做旧等近 20 道手工工序，用于仿石、仿砖、仿木、仿金属。塑石假山的钢筋网片图纸由业主用 3D 数字扫描转化，现场安装后经砂浆喷涂、雕刻、封装层上色、面层主题上色。石块要刷十种相近颜色，曾照真木头年轮复制十米长的水泥木。</p>
+        <div class="fig">
+          <div><b>145 套</b>定制外立面</div>
+          <div><b>约 20 道</b>手工工序</div>
+          <div><b>10 种</b>石块相近色</div>
+          <div><b>3 次</b>礁石调色</div>
+        </div>
+        <div class="take"><b>看什么</b>「做旧可以保持三十年」这种承诺，背后是一整套工艺参数与工序。创意在这条链上最终变成了<b>工艺卡</b>——写清楚第几道工序做什么、做到什么程度算合格。</div>
+      </div>
+
+      <div class="note warn">
+        <span class="label">一处必须指出的差异</span>
+        <p>上海项目的记录里反复出现一句话：美方「绝不为速度牺牲细节」，中方以「中国速度」著称，两边从最初不适应到互补。这不是文化差异的闲话，它说明创意保真和工期之间本来就存在结构性张力，靠默契解决不了，只能靠文件和卡点。</p>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section id="s5">
+      <div class="sec-head"><span class="sec-num">05</span><h2>一手记录清单</h2></div>
+      <p>按「能拿到什么」排序，不是按名气。</p>
+
+      <h3>纪录片</h3>
+      <ul class="books">
+        <li><b>The Imagineering Story</b>（Disney+，2019，6 集）<span>最完整的一手影像</span><br>导演 Leslie Iwerks，拍摄四年，约 250 场访谈、300 到 400 小时素材。上海迪士尼从一片泥地拍到完工的过程主要在第 6 集，她为此专程去了六趟。原本剪了一小时上海建造特辑，因为篇幅被拆散。第二季已宣布，2028 年初上线。</li>
+      </ul>
+
+      <h3>书</h3>
+      <ul class="books">
+        <li><b>Walt Disney Imagineering: A Behind the Dreams Look at Making the Magic Real</b><span>整体方法论</span><br>最接近「官方方法说明」的一本，按项目流程组织。</li>
+        <li><b>The Imagineering Way</b>（2003）<span>约 50 位幻想工程师短文</span><br>讲创作习惯与协作方式，不是流程手册。</li>
+        <li><b>The Imagineering Workout</b>（2005）<span>练习集</span><br>前一本的配套，每篇一页，偏训练。</li>
+        <li><b>One Little Spark! Mickey's Ten Commandments</b><span>Marty Sklar</span><br>把「米奇十诫」讲成可执行的判断标准。</li>
+        <li><b>Designing Disney</b><span>John Hench</span><br>讲视觉与空间判断的底层逻辑。</li>
+        <li><b>The Art of Star Wars: Galaxy's Edge</b><span>设计过程图集</span><br>能看到概念图到落地的对照。</li>
+      </ul>
+
+      <h3>网页与访谈</h3>
+      <div class="links">
+        <a href="https://sites.disney.com/waltdisneyimagineering/our-process/" target="_blank" rel="noopener">WDI 官方流程页<span>七阶段官方口径</span></a>
+        <a href="https://www.themeparkinsider.com/flume/201908/6962/" target="_blank" rel="noopener">An Insider's Look into WDI's Design Process<span>Bob Weis 讲七阶段与五年周期</span></a>
+        <a href="https://disneylandparis-news.com/en/cast-behind-the-magic-rencontre-avec-rebekah-leyshon-concepteur-ecrivain/" target="_blank" rel="noopener">Show Writer Rebekah Leyshon 访谈<span>命名手册与标识校对怎么日常做</span></a>
+        <a href="https://dapsmagic.com/2023/10/meet-rebekah-leyshon-show-writer-walt-disney-imagineering-paris/" target="_blank" rel="noopener">同一访谈的另一版本<span>研究—梗概—文件化的工作流</span></a>
+        <a href="https://www.ocregister.com/2020/01/13/disneyland-test-and-adjust-team-fine-tunes-rise-of-the-resistance-for-first-riders-in-star-wars-galaxys-edge/" target="_blank" rel="noopener">Test and Adjust 团队实录<span>120 人、50 台计算机、逐场景调校（站点拦自动访问，请用浏览器打开）</span></a>
+        <a href="https://www.fanthatracks.com/news/conventions-events/creating-otherworldly-topography-for-star-wars-galaxys-edge/" target="_blank" rel="noopener">Zsolt Hormay 访谈<span>1:100 → 1:50 → 1:25 → CNC 的模型链（站点拦自动访问，请用浏览器打开）</span></a>
+        <a href="https://www.popularmechanics.com/culture/movies/a27700524/disney-star-wars/" target="_blank" rel="noopener">How Disney Built a Star Wars Planet<span>模型与主题饰面的工程细节</span></a>
+        <a href="https://www.shjx.org.cn/article-8591.aspx" target="_blank" rel="noopener">中建八局上海迪士尼施工探秘<span>3.6 万张合同图与 400 人深化团队</span></a>
+        <a href="http://news.youth.cn/wztt/201605/t20160517_8008534.htm" target="_blank" rel="noopener">宝藏湾的造梦师<span>礁石、抹灰、做旧的现场做法</span></a>
+        <a href="https://www.starwars.com/news/star-wars-galaxys-edge-art-and-design" target="_blank" rel="noopener">The Art of Designing Galaxy's Edge<span>概念图到落地的对照</span></a>
+      </div>
+
+      <div class="note">
+        <span class="label">怎么用这份清单</span>
+        <p>先看纪录片第 6 集，建立「从泥地到开业」的整体时间感；再读中建八局那篇，看图纸在施工端如何膨胀；最后读 Show Writer 的两篇访谈，理解命名与文案是怎么被当成工程来管的。三样加起来，比读十本方法论有用。</p>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section id="s6">
+      <div class="sec-head"><span class="sec-num">06</span><h2>可以直接借的六条</h2></div>
+
+      <h3>一、建文件阶梯，不要一上来写脚本</h3>
+      <p>先写几句话的高概念，确认方向；再写几段的概览，让跨专业团队对齐；然后才是处理稿和脚本。每一层都有明确的读者和用途，不能跳。</p>
+
+      <h3>二、Show Guide 的六节结构直接搬</h3>
+      <p>概览、背景故事、故事、设计、员工角色、参考来源。尤其是「员工角色」这一节——把服务动作写成文件，是这套体系里最容易被忽略、也最容易见效的一招。</p>
+
+      <h3>三、设计卡点设在 30 / 60 / 90</h3>
+      <p>三个点各过一遍，过不了不进下一段。施工在 60% 之后插入，给设计留出最后一段修改窗口。</p>
+
+      <h3>四、模型按比例分级，最后一级要能驱动加工</h3>
+      <p>1:100 看关系，1:50 看分区，1:25 看细节并转数字，1:1 做实体样板。每一级解决不同问题，越级就等于没做。</p>
+
+      <h3>五、Test and Adjust 独立成段</h3>
+      <p>不要把它算在施工里，也不要算在试运营里。它有自己的团队、自己的排期、自己的验收标准。星战那条记录里，120 人专门干这件事。</p>
+
+      <h3>六、设一个「文化分析师」</h3>
+      <p>上海项目设了这个岗位，由本地人担任，帮团队理解在地的风土人情。对一个在天池脚下做哈萨克村庄改造的项目，这个岗位的价值可能比多请一个设计师高。</p>
+    </section>
+
+    <!-- 7 -->
+    <section id="s7">
+      <div class="sec-head"><span class="sec-num">07</span><h2>查不到的空白</h2></div>
+      <p>把没有的东西说清楚，比假装都有用。</p>
+      <ul class="plain">
+        <li><b>WDI 的项目流程手册不公开</b>　1992 年由 Addeman 编写的 Project Process Handbook 只在内部发行，公开文献只能引用到它的存在，拿不到内容。</li>
+        <li><b>成本数据几乎没有</b>　单个景点的设计费、制作费、试调费都不披露。能查到的只有园区级总投资。</li>
+        <li><b>中方深化设计的具体分工少见</b>　上海项目的图纸量有记录，但「谁在什么节点签什么字」的界面文件没有公开。</li>
+        <li><b>Show Quality Standards 的审核权边界模糊</b>　社区讨论里说它对游客可见的改动有审批权，但没有正式文件证实具体范围。</li>
+        <li><b>失败项目的复盘极少</b>　纪录片第 4 集提到加州冒险乐园与香港迪士尼早期的问题，但都点到为止，没有完整的事后分析。</li>
+      </ul>
+      <p>这几处空白意味着：方法可以学，制度细节只能靠访谈和推断。如果能接触到参与过上海或北京环球项目的中方设计管理人员，一次深聊补上的信息，比再多读十篇文章都值。</p>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  内部工作稿 · 2026 年 12 月 3 日整理<br>
+  文中所有数字与表述均来自公开资料，正式对外引用前需逐条复核原文。WDI 内部文件未公开，相关描述为公开文献的转述。<br>
+  Show Guide 六节结构出自一篇主题娱乐叙事的学位论文（转引自 Younger），原文库站点拦截自动访问，故未做外链。
+</footer>
+
+<script>
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 120, idx = 0;
+    for (var i = 0; i < secs.length; i++){ if (secs[i] && secs[i].offsetTop <= y) idx = i; }
+    links.forEach(function(a,i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+
+</body>
+</html>
